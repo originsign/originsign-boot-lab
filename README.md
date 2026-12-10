@@ -4,10 +4,10 @@
 
 镜像签名的两种信任模式：
 
-| 模式 | GRUB/内核签名 | 启动依赖 | 可离线 |
-| --- | --- | --- | --- |
-| `withkey`（默认） | DB 私钥 / MokManager / VENDOR_CERT_FILE | 无，仅固件与镜像 | 是 |
-| `withoutkey` | Sigstore Fulcio 短期证书 + Rekor 记录 | OriginSign Server 与 Sigstore 后端 | 否 |
+| 模式 | GRUB/内核签名 | 启动依赖 |
+| --- | --- | --- |
+| `withkey` | DB 私钥 / MokManager / VENDOR_CERT_FILE | 无，仅固件与镜像 |
+| `withoutkey` | Sigstore Fulcio 短期证书 + Rekor 记录 | OriginSign Server 与 Sigstore 后端 |
 
 
 ## 1. 获取源码和准备环境
@@ -43,9 +43,9 @@ sudo apt-get install -y git curl ca-certificates build-essential perl pkg-config
 - *`Go ≥ 1.26.0:`* 构建 OriginSign Client 时需要
 - *`Docker:`* Sigstore 部署与 openEuler 容器安装使用。部署前执行 `sudo systemctl enable --now docker`，并确认部署账号能运行 `docker info`（必要时 `sudo usermod -aG docker "$USER"` 后重新登录）
 - *`KinD 0.31.0、kubectl 1.32.11、yq 4.53.4:`* 加入 `PATH`，供 Sigstore 部署使用。脚本固定 Kubernetes 1.32.8、Knative/Kourier v1.18.0 与 Sigstore scaffolding v0.7.33
-- *`RISC-V 交叉工具链:`* 上面的 apt 列表**不含** `gcc-riscv64-linux-gnu`/`libc6-dev-riscv64-cross`；它们由第 2 节的 `01-prepare-env.sh` 用 apt 安装（见 §2.2 / §2.3，需 sudo）。只有跳过第 2 节、复用已有固件时才需手动安装（见 §3 RISC-V）
+- *`RISC-V cross-compile toolchain:`* 上面的 apt 列表**不含** `gcc-riscv64-linux-gnu`/`libc6-dev-riscv64-cross`；它们由第 2 节的 `01-prepare-env.sh` 用 apt 安装（见 §2.2 / §2.3，需 sudo）。只有跳过第 2 节、复用已有固件时才需手动安装（见 §3 RISC-V）
 
-### 1.3 适配 RISC-V 的 QEMU Version
+### 1.3 QEMU for RISC-V
 
 RISC-V 指定的 CPU 为 `rva23s64,sv39=on,zkr=true,zbb=on,zknh=on`，需要支持 `rva23s64`、Zbb、Zknh、Zkr 的 QEMU 与 user networking
 
