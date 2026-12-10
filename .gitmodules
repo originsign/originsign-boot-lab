@@ -1,0 +1,15 @@
+[submodule "shim"]
+	path = shim
+	url = git@github.com:originsign/shim.git
+[submodule "firmware"]
+	path = firmware
+	url = git@github.com:originsign/firmware.git
+[submodule "runtime-service"]
+	path = runtime-service
+	url = git@github.com:originsign/runtime-service.git
+[submodule "client"]
+	path = client
+	url = git@code.osssc.ac.cn:digital-signature/client.git
+[submodule "image"]
+	path = image
+	url = git@github.com:originsign/image.git
